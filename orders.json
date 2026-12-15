@@ -1,0 +1,21 @@
+{
+  "orders": {
+    // ------------------------------------------------------------------
+    // HOW TO EDIT: see ORDERS.md in the GitHub repo.
+    // Each order is "WCP-number": { "status": "...", "note": "..." }
+    // Allowed statuses: Pre-ordered, Confirmed, Paid, Shipped,
+    //                   Ready for pickup, Delivered, Cancelled
+    // "note", "date", "items" and "total" are optional.
+    // Lines starting with // are comments and are ignored by the site.
+    //
+    // EXAMPLE (remove the // at the start of each line to use it):
+    // "WCP-12345": {
+    //   "status": "Shipped",
+    //   "date": "2026-12-15",
+    //   "note": "Your parcel is on its way and should arrive in 2 days.",
+    //   "items": [ { "name": "MG90S Metal Gear Servo", "qty": 2, "price": 22 } ],
+    //   "total": 44
+    // },
+    // ------------------------------------------------------------------
+  }
+}
