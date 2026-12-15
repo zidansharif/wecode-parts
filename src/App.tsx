@@ -9,6 +9,7 @@ import { CartPage } from './pages/CartPage';
 import { Checkout } from './pages/Checkout';
 import { Confirmation } from './pages/Confirmation';
 import { Contact } from './pages/Contact';
+import { Scan } from './pages/Scan';
 
 function Header({ section }: { section: string }) {
   const { count } = useCart();
@@ -37,10 +38,17 @@ function Header({ section }: { section: string }) {
           {link('#/shop', 'Shop', 'shop')}
           {link(shopLink({ cat: 'Project Kits' }), 'Project Kits', 'kits')}
           {link('#/contact', 'Contact', 'contact')}
-          <a href="#/cart" className={'cart-link' + (section === 'cart' ? ' active' : '')} onClick={() => setOpen(false)}>
-            Cart <span className="badge" data-testid="cart-count">{count}</span>
-          </a>
         </nav>
+        <div className="header-actions">
+          <a href="#/scan" className={'hdr-btn' + (section === 'scan' ? ' active' : '')} id="scan-btn" onClick={() => setOpen(false)} aria-label="Scan or check order status">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><path d="M3 7V4h3M21 7V4h-3M3 17v3h3M21 17v3h-3" /><path d="M7 8h3v3H7zM14 8h3v3h-3zM7 14h3v3H7zM14 14h3v3h-3z" /></svg>
+            <span>Scan</span>
+          </a>
+          <a href="#/cart" className={'hdr-btn' + (section === 'cart' ? ' active' : '')} id="cart-btn" onClick={() => setOpen(false)}>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.5 12h11L21 7H6" /></svg>
+            <span>Cart</span> <span className="badge" data-testid="cart-count">{count}</span>
+          </a>
+        </div>
       </div>
     </header>
   );
@@ -110,6 +118,9 @@ export default function App() {
   } else if (first === 'order' && second) {
     section = 'cart';
     page = <Confirmation number={second} />;
+  } else if (first === 'scan') {
+    section = 'scan';
+    page = <Scan initial={second} />;
   } else if (first === 'contact') {
     section = 'contact';
     page = <Contact />;

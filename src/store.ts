@@ -96,9 +96,42 @@ export interface Order {
 
 export const newOrderNumber = () => 'WCP-' + String(Math.floor(10000 + Math.random() * 90000));
 
+const ORDERS_KEY = 'wcp-orders-v2';
+
+export interface StoredOrder {
+  number: string;
+  date: string; // ISO timestamp
+  items: OrderLine[];
+  total: number;
+  status: string;
+  note?: string;
+  order?: Order; // full order incl. customer details, for the confirmation page
+}
+
+export function loadStoredOrders(): Record<string, StoredOrder> {
+  try {
+    const raw = localStorage.getItem(ORDERS_KEY);
+    const map = raw ? (JSON.parse(raw) as Record<string, StoredOrder>) : {};
+    // migrate the previous single "last order" entry, if any
+    const legacy = localStorage.getItem(ORDER_KEY);
+    if (legacy) {
+      const o = JSON.parse(legacy) as Order;
+      if (o && o.number && !map[o.number]) {
+        map[o.number] = { number: o.number, date: o.placedAt, items: o.lines, total: o.subtotal, status: 'Pre-ordered', order: o };
+      }
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}
+
 export const saveOrder = (o: Order) => {
   try {
     localStorage.setItem(ORDER_KEY, JSON.stringify(o));
+    const map = loadStoredOrders();
+    map[o.number] = { number: o.number, date: o.placedAt, items: o.lines, total: o.subtotal, status: 'Pre-ordered', order: o };
+    localStorage.setItem(ORDERS_KEY, JSON.stringify(map));
   } catch {
     /* ignore */
   }
@@ -106,6 +139,8 @@ export const saveOrder = (o: Order) => {
 
 export const loadOrder = (number: string): Order | null => {
   try {
+    const stored = loadStoredOrders()[number];
+    if (stored && stored.order) return stored.order;
     const raw = localStorage.getItem(ORDER_KEY);
     if (!raw) return null;
     const o = JSON.parse(raw) as Order;

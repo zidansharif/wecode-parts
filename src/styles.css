@@ -251,3 +251,65 @@ p { margin: 0 0 0.9rem; }
   .card-foot { flex-direction: column; align-items: flex-start; }
   .footer-grid { grid-template-columns: 1fr; }
 }
+
+/* header scan / cart buttons */
+.header-actions { display: flex; align-items: center; gap: 0.45rem; margin-left: auto; }
+.hdr-btn { display: inline-flex; align-items: center; gap: 0.35rem; color: #e4e8ff; border: 1px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.06); padding: 0.42rem 0.8rem; border-radius: 999px; font-weight: 600; font-size: 0.92rem; white-space: nowrap; }
+.hdr-btn:hover { text-decoration: none; background: rgba(255,255,255,0.14); color: #fff; }
+.hdr-btn.active { border-color: var(--cyan); background: rgba(34,211,238,0.16); color: #fff; }
+#scan-btn { border-color: rgba(34,211,238,0.55); color: var(--cyan); }
+.header-in .burger { margin-left: 0; }
+.header-in .nav { margin-left: auto; }
+
+/* order lookup */
+.lookup-form .field { margin-bottom: 0; }
+.lookup-row { display: flex; gap: 0.6rem; }
+.lookup-row input { flex: 1; font-size: 1.1rem; letter-spacing: 0.04em; text-transform: uppercase; }
+.scan-or { display: flex; align-items: center; gap: 0.8rem; color: var(--muted); font-size: 0.85rem; margin: 1rem 0; }
+.scan-or::before, .scan-or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+.scan-video { display: none; width: 100%; max-width: 420px; margin: 0.9rem auto 0; border-radius: 14px; background: #000; aspect-ratio: 4 / 3; object-fit: cover; }
+.scan-video.on { display: block; }
+.scan-msg { background: #fff7ed; border: 1px solid #fed7aa; color: #9a3412; border-radius: 12px; padding: 0.7rem 0.9rem; margin: 0.8rem 0 0; font-size: 0.92rem; }
+.lookup-result, .not-found { margin-top: 1.2rem; }
+.lookup-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.lookup-head h2 { margin: 0; letter-spacing: 0.03em; }
+.status-badge { display: inline-block; padding: 0.35rem 0.9rem; border-radius: 999px; font-weight: 700; font-size: 0.92rem; }
+.st-pre { background: #e0e7ff; color: #3730a3; }
+.st-confirmed { background: #cffafe; color: #155e75; }
+.st-paid { background: #dbeafe; color: #1e40af; }
+.st-shipped { background: #ede9fe; color: #5b21b6; }
+.st-pickup { background: #fef3c7; color: #92400e; }
+.st-delivered { background: #dcfce7; color: #166534; }
+.st-cancelled { background: #fee2e2; color: #991b1b; }
+.timeline { list-style: none; display: flex; padding: 0; margin: 0.4rem 0 1.2rem; }
+.timeline li { flex: 1; position: relative; text-align: center; font-size: 0.82rem; color: var(--muted); padding-top: 2.1rem; }
+.timeline li::before { content: ''; position: absolute; top: 0.8rem; left: 0; right: 0; height: 3px; background: var(--line); }
+.timeline li:first-child::before { left: 50%; }
+.timeline li:last-child::before { right: 50%; }
+.timeline .dot { position: absolute; top: 0.1rem; left: 50%; transform: translateX(-50%); width: 1.6rem; height: 1.6rem; border-radius: 50%; background: #fff; border: 3px solid var(--line); display: grid; place-items: center; font-size: 0.8rem; font-weight: 700; color: #fff; z-index: 1; }
+.timeline li.done .dot { background: var(--indigo); border-color: var(--indigo); }
+.timeline li.done::before, .timeline li.current::before { background: var(--indigo); }
+.timeline li.current .dot { border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 0 5px rgba(34,211,238,0.22); }
+.timeline li.current .tl-label, .timeline li.done .tl-label { color: var(--text); font-weight: 600; }
+.timeline.cancelled li.current .dot { background: #dc2626; border-color: #dc2626; }
+.note-box { background: #ecfeff; border-left: 4px solid var(--cyan); border-radius: 10px; padding: 0.7rem 0.9rem; margin: 0.9rem 0; font-size: 0.95rem; }
+.not-found h3 { color: #9a3412; }
+.qr-panel { display: flex; gap: 1.4rem; align-items: center; }
+.qr { border: 1px solid var(--line); border-radius: 12px; padding: 6px; background: #fff; flex: none; }
+
+@media (max-width: 760px) {
+  .header-in { gap: 0.5rem; }
+  .brand span { font-size: 1rem; }
+  .hdr-btn { padding: 0.4rem 0.6rem; font-size: 0.86rem; }
+  .burger { padding: 0.4rem; }
+  .nav { top: 64px; }
+  .lookup-row { flex-direction: column; }
+  .qr-panel { flex-direction: column; text-align: center; }
+  .timeline li { font-size: 0.72rem; }
+}
+@media (max-width: 380px) {
+  .brand span { display: none; }
+}
+@media (max-width: 760px) {
+  .header-in .header-actions { margin-left: auto; }
+}

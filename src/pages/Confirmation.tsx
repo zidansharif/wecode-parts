@@ -1,6 +1,7 @@
 import { formatPrice } from '../data';
 import { loadOrder, mailtoHref, whatsappHref } from '../store';
 import { PreOrderNotice } from './Checkout';
+import { QrCode } from '../QrCode';
 
 export function Confirmation({ number }: { number: string }) {
   const order = loadOrder(number);
@@ -20,6 +21,14 @@ export function Confirmation({ number }: { number: string }) {
         <h1>Pre-order received</h1>
         <p className="order-no">Order number <b data-testid="order-number">{order.number}</b></p>
         <p className="muted">Thank you, {order.customer.name}. Your pre-order is saved on this device.</p>
+      </div>
+      <div className="panel qr-panel">
+        <QrCode value={order.number} size={180} />
+        <div>
+          <h3>Your order QR code</h3>
+          <p className="muted small">Save a screenshot of this QR code. Later, tap <b>Scan</b> in the top bar and scan it (or type <b>{order.number}</b>) to check your order status.</p>
+          <a className="btn ghost dark" href={'#/scan/' + order.number}>Check order status</a>
+        </div>
       </div>
       <PreOrderNotice />
       <div className="panel">
