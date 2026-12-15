@@ -55,7 +55,7 @@ export function Shop({ query }: { query: URLSearchParams }) {
               value={q}
               onChange={(e) => {
                 setQText(e.target.value);
-                window.history.replaceState(null, '', shopLink({ cat, q: e.target.value, sort: sort === 'featured' ? '' : sort }));
+                go(shopLink({ cat, q: e.target.value, sort: sort === 'featured' ? '' : sort }).slice(1));
               }}
             />
             <select
